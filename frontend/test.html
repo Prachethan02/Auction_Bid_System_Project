@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidSmart - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1b1f3b 0%, #0b1222 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #4f46e5, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .status {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin: 10px;
+            display: inline-block;
+        }
+        .success {
+            background: #10b981;
+            color: white;
+        }
+        .error {
+            background: #ef4444;
+            color: white;
+        }
+        button {
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 BidSmart Auction System</h1>
+        <p>Real-time online auction platform</p>
+
+        <div class="status success" id="frontend-status">
+            ✅ Frontend Server: Running
+        </div>
+
+        <div class="status" id="backend-status">
+            ⏳ Backend Server: Checking...
+        </div>
+
+        <br>
+        <button onclick="testBackend()">Test Backend Connection</button>
+        <button onclick="window.location.reload()">Refresh Page</button>
+
+        <div style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8;">
+            <p>Features:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>🔐 JWT Authentication</li>
+                <li>⚡ Real-time Bidding (WebSocket)</li>
+                <li>📱 Mobile Responsive</li>
+                <li>🔍 Search & Filter</li>
+                <li>👤 User Profiles</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        async function testBackend() {
+            const statusDiv = document.getElementById('backend-status');
+            try {
+                const response = await fetch('http://localhost:8080/api/auctions');
+                if (response.ok) {
+                    statusDiv.textContent = '✅ Backend Server: Connected';
+                    statusDiv.className = 'status success';
+                } else {
+                    throw new Error('Response not OK');
+                }
+            } catch (error) {
+                statusDiv.textContent = '❌ Backend Server: Not Connected';
+                statusDiv.className = 'status error';
+                console.error('Backend test failed:', error);
+            }
+        }
+
+        // Auto-test backend on page load
+        window.addEventListener('load', () => {
+            setTimeout(testBackend, 1000);
+        });
+    </script>
+</body>
+</html>

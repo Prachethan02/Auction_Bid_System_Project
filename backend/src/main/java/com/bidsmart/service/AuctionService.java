@@ -102,6 +102,7 @@ public class AuctionService {
                 request.getStartingBid(),
                 user
         );
+        auction.setImageUrl(request.getImageUrl());
         Auction saved = auctionRepository.save(auction);
         return toResponse(saved);
     }
@@ -115,6 +116,7 @@ public class AuctionService {
         response.setEndTime(auction.getEndTime());
         response.setStartingBid(auction.getStartingBid());
         response.setCurrentBid(auction.getCurrentBid());
+        response.setImageUrl(auction.getImageUrl());
         response.setCreatedBy(auction.getCreatedBy() != null ? auction.getCreatedBy().getUsername() : null);
         response.setBids(auction.getBids().stream().map(this::toBidResponse).collect(Collectors.toList()));
         return response;

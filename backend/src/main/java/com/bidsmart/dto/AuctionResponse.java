@@ -11,6 +11,7 @@ public class AuctionResponse {
     private Instant endTime;
     private Double startingBid;
     private Double currentBid;
+    private String imageUrl;
     private String createdBy;
     private List<BidResponse> bids;
 
@@ -68,6 +69,14 @@ public class AuctionResponse {
 
     public void setCurrentBid(Double currentBid) {
         this.currentBid = currentBid;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public String getCreatedBy() {

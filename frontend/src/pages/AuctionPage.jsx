@@ -7,6 +7,15 @@ import { fetchBids, placeBid } from '../api/bids';
 import Toast from '../components/Toast';
 import dayjs from 'dayjs';
 
+const extractCurrency = (title) => {
+  const match = title?.match(/\((USD|EUR|GBP|INR|JPY|AUD)\)$/i);
+  if (match) {
+    const symbols = { USD: '$', EUR: '€', GBP: '£', INR: '₹', JPY: '¥', AUD: 'A$' };
+    return symbols[match[1].toUpperCase()] || '$';
+  }
+  return '$';
+};
+
 export default function AuctionPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -123,12 +132,13 @@ export default function AuctionPage() {
       ) : auction ? (
         <div className="auction-room">
           <section className="auction-overview">
+            {auction.imageUrl ? <img className="auction-thumb" src={auction.imageUrl} alt={auction.title} /> : null}
             <div className="auction-info">
               <p>{auction.description}</p>
               <div className="auction-details">
                 <div>
                   <strong>Current bid</strong>
-                  <div className="auction-value">${auction.currentBid?.toFixed(2)}</div>
+                  <div className="auction-value">{extractCurrency(auction.title)}{auction.currentBid?.toFixed(2)}</div>
                 </div>
                 <div>
                   <strong>Ends</strong>
@@ -139,6 +149,18 @@ export default function AuctionPage() {
                   </div>
                 </div>
               </div>
+              {isEnded && (
+                <div className="winner-alert" style={{ marginTop: '16px', padding: '16px', borderRadius: '12px', background: '#ecfdf5', border: '1px solid #10b981', color: '#065f46' }}>
+                  <h3 style={{ margin: '0 0 8px 0' }}>🎉 Auction Ended</h3>
+                  {bids.length > 0 ? (
+                    <p style={{ margin: 0 }}>
+                   Winner: <strong>{bids.reduce((max, bid) => bid.amount > max.amount ? bid : max, bids[0]).bidder}</strong> with a bid of <strong>{extractCurrency(auction.title)}{auction.currentBid?.toFixed(2)}</strong>!
+                    </p>
+                  ) : (
+                    <p style={{ margin: 0 }}>No bids were placed. Item remained unsold.</p>
+                  )}
+                </div>
+              )}
             </div>
             <form className="bid-form" onSubmit={handleBidSubmit}>
               <label>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 import Layout from './components/Layout';
@@ -6,14 +6,27 @@ import DashboardPage from './pages/DashboardPage';
 import AuctionPage from './pages/AuctionPage';
 import CreateAuctionPage from './pages/CreateAuctionPage';
 import UserProfilePage from './pages/UserProfilePage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import MyBidsPage from './pages/MyBidsPage';
+import MyAuctionsPage from './pages/MyAuctionsPage';
+import AuctionHistoryPage from './pages/AuctionHistoryPage';
 import './styles.css';
 
-const PrivateRoute = ({ children }) => <Layout>{children}</Layout>;
+const PrivateRoute = ({ children }) => {
+  const { isAuthenticated } = useContext(AuthContext);
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  return <Layout>{children}</Layout>;
+};
 
 function App() {
   return (
     <AuthProvider>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route
           path="/"
           element={
@@ -43,6 +56,30 @@ function App() {
           element={
             <PrivateRoute>
               <UserProfilePage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/my-bids"
+          element={
+            <PrivateRoute>
+              <MyBidsPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/my-auctions"
+          element={
+            <PrivateRoute>
+              <MyAuctionsPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/history"
+          element={
+            <PrivateRoute>
+              <AuctionHistoryPage />
             </PrivateRoute>
           }
         />

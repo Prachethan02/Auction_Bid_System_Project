@@ -11,6 +11,12 @@ public class UserProfileResponse {
     private Instant lastLogin;
     private Integer totalAuctions;
     private Integer totalBids;
+    private Double moneyBidded;
+    private Double moneySpent;
+    private String name;
+    private Integer age;
+    private String phone;
+    private String interests;
 
     public Long getId() {
         return id;
@@ -75,4 +81,17 @@ public class UserProfileResponse {
     public void setTotalBids(Integer totalBids) {
         this.totalBids = totalBids;
     }
+
+    public Double getMoneyBidded() { return moneyBidded; }
+    public void setMoneyBidded(Double moneyBidded) { this.moneyBidded = moneyBidded; }
+    public Double getMoneySpent() { return moneySpent; }
+    public void setMoneySpent(Double moneySpent) { this.moneySpent = moneySpent; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public Integer getAge() { return age; }
+    public void setAge(Integer age) { this.age = age; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getInterests() { return interests; }
+    public void setInterests(String interests) { this.interests = interests; }
 }

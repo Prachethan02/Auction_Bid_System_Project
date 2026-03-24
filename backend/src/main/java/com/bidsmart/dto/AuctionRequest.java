@@ -8,6 +8,7 @@ public class AuctionRequest {
     private Instant startTime;
     private Instant endTime;
     private Double startingBid;
+    private String imageUrl;
 
     public String getTitle() {
         return title;
@@ -47,5 +48,13 @@ public class AuctionRequest {
 
     public void setStartingBid(Double startingBid) {
         this.startingBid = startingBid;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

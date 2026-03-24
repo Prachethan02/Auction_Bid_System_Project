@@ -30,6 +30,10 @@ public class Auction {
     @Column(nullable = false)
     private Double currentBid;
 
+    @Lob
+    @Column(name = "image_url")
+    private String imageUrl;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
     private User createdBy;
@@ -105,6 +109,14 @@ public class Auction {
 
     public void setCurrentBid(Double currentBid) {
         this.currentBid = currentBid;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public User getCreatedBy() {

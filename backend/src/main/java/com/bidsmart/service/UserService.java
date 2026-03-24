@@ -7,6 +7,8 @@ import com.bidsmart.repository.UserRepository;
 import com.bidsmart.repository.AuctionRepository;
 import com.bidsmart.repository.BidRepository;
 import org.springframework.stereotype.Service;
+import com.bidsmart.entity.Bid;
+import java.time.Instant;
 
 @Service
 public class UserService {
@@ -39,6 +41,10 @@ public class UserService {
         if (request.getBio() != null && !request.getBio().isEmpty()) {
             user.setBio(request.getBio());
         }
+        if (request.getName() != null) user.setName(request.getName());
+        if (request.getAge() != null) user.setAge(request.getAge());
+        if (request.getPhone() != null) user.setPhone(request.getPhone());
+        if (request.getInterests() != null) user.setInterests(request.getInterests());
         
         userRepository.save(user);
         return toProfileResponse(user);
@@ -52,8 +58,24 @@ public class UserService {
         response.setBio(user.getBio());
         response.setCreatedAt(user.getCreatedAt());
         response.setLastLogin(user.getLastLogin());
+        double moneyBidded = 0.0;
+        double moneySpent = 0.0;
+        if (user.getBids() != null) {
+            moneyBidded = user.getBids().stream().mapToDouble(Bid::getAmount).sum();
+            moneySpent = user.getBids().stream()
+                    .filter(b -> b.getAuction().getEndTime().isBefore(Instant.now()) && 
+                            b.getAmount().equals(b.getAuction().getCurrentBid()))
+                    .mapToDouble(Bid::getAmount).sum();
+        }
+
         response.setTotalAuctions((int) auctionRepository.countByCreatedBy(user));
         response.setTotalBids((int) bidRepository.countByBidder(user));
+        response.setMoneyBidded(moneyBidded);
+        response.setMoneySpent(moneySpent);
+        response.setName(user.getName());
+        response.setAge(user.getAge());
+        response.setPhone(user.getPhone());
+        response.setInterests(user.getInterests());
         return response;
     }
 }

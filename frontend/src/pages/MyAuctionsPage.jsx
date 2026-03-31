@@ -3,6 +3,10 @@ import { AuthContext } from '../context/AuthContext';
 import { fetchAuctions } from '../api/auctions';
 import Toast from '../components/Toast';
 import { useNavigate } from 'react-router-dom';
+import AuctionCard from '../components/AuctionCard';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
+import Button from '../components/ui/Button';
+import { motion } from 'framer-motion';
 import dayjs from 'dayjs';
 
 const extractCurrency = (title) => {
@@ -27,7 +31,8 @@ export default function MyAuctionsPage() {
       try {
         const data = await fetchAuctions();
         if (cancelled) return;
-        setAuctions(data);
+        const auctionArray = Array.isArray(data) ? data : [];
+        setAuctions(auctionArray);
       } catch (error) {
         const message = error?.response?.data?.error || error?.message || 'Failed to load auctions';
         setToast({ message, type: 'error' });
@@ -41,7 +46,7 @@ export default function MyAuctionsPage() {
     };
   }, []);
 
-  const myAuctions = auctions.filter((auction) => auction.createdBy === user);
+  const myAuctions = (Array.isArray(auctions) ? auctions : []).filter((auction) => auction.createdBy === user);
 
   const renderStatus = (auction) => {
     const now = dayjs();
@@ -52,43 +57,61 @@ export default function MyAuctionsPage() {
   };
 
   return (
-    <div className="page">
-      <header className="page-header">
-        <h1>My Auctions</h1>
-      </header>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+    >
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">My Auctions</h1>
+        <p className="text-gray-600">Manage and track all auctions you've created</p>
+      </div>
+
       {loading ? (
-        <div className="loader">Loading your auctions…</div>
-      ) : myAuctions.length === 0 ? (
-        <div className="empty-state">You haven’t created any auctions yet.</div>
-      ) : (
-        <div className="grid">
-          {myAuctions.map((auction) => (
-            <div key={auction.id} className="auction-card">
-              {auction.imageUrl ? <img className="auction-thumb" src={auction.imageUrl} alt={auction.title} /> : null}
-              <div className="auction-header">
-                <h3>{auction.title}</h3>
-                <span className={`auction-badge ${renderStatus(auction).toLowerCase()}`}>
-                  {renderStatus(auction)}
-                </span>
-              </div>
-              <div className="auction-meta">
-                <div>
-                  <strong>Current</strong>
-                  <div className="auction-value">{extractCurrency(auction.title)}{auction.currentBid?.toFixed(2)}</div>
-                </div>
-                <div>
-                  <strong>Ends</strong>
-                  <div className="auction-value">{dayjs(auction.endTime).format('MMM D, YYYY')}</div>
-                </div>
-              </div>
-              <button className="secondary" onClick={() => navigate(`/auction/${auction.id}`)}>
-                View
-              </button>
-            </div>
-          ))}
+        <div className="flex justify-center py-12">
+          <LoadingSpinner size="lg" />
         </div>
+      ) : myAuctions.length === 0 ? (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="text-center py-12"
+        >
+          <div className="text-6xl mb-4">🏪</div>
+          <h3 className="text-xl font-semibold text-gray-900 mb-2">No auctions created</h3>
+          <p className="text-gray-600 mb-6">You haven't created any auctions yet.</p>
+          <Button onClick={() => navigate('/create')}>
+            Create Your First Auction
+          </Button>
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {myAuctions.map((auction, index) => (
+            <motion.div
+              key={auction.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: index * 0.1 }}
+            >
+              <AuctionCard auction={auction} />
+            </motion.div>
+          ))}
+        </motion.div>
       )}
-      {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
-    </div>
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
+    </motion.div>
   );
 }

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { refreshToken as refreshTokenApi } from './auth';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
+const baseURL = ''; // Use Vite proxy
 
 const api = axios.create({
   baseURL,

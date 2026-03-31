@@ -6,16 +6,16 @@ export async function fetchAuctions(search = '', sortBy = 'endTime', order = 'as
   if (sortBy) params.sortBy = sortBy;
   if (order) params.order = order;
   
-  const response = await api.get('/auctions', { params });
+  const response = await api.get('/api/auctions', { params });
   return response.data;
 }
 
 export async function fetchAuctionById(id) {
-  const response = await api.get(`/auctions/${id}`);
+  const response = await api.get(`/api/auctions/${id}`);
   return response.data;
 }
 
 export async function createAuction(auction) {
-  const response = await api.post('/auctions', auction);
+  const response = await api.post('/api/auctions', auction);
   return response.data;
 }

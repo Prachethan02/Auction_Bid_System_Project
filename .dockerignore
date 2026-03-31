@@ -1,0 +1,7 @@
+**/target
+**/node_modules
+**/.git
+**/frontend/dist
+**/.idea
+**/.vscode
+*.log
